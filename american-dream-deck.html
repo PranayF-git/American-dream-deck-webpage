@@ -1554,10 +1554,10 @@ const modals = {
     title: 'Request Leasing Information',
     sub: 'Our commercial leasing team will be in touch within 24 hours to discuss available spaces, square footage, and tailored lease terms.',
     fields: [
-      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true },
-      { label: 'Contact Name', type: 'text', placeholder: 'Full name' },
-      { label: 'Email Address', type: 'email', placeholder: 'your@company.com' },
-      { label: 'Lease Category', type: 'select', options: ['Luxury Flagship', 'Retail Flagship', 'Mid-Tier Retail', 'Food & Beverage', 'Pop-Up (Short-Term)', 'Entertainment Concept'] },
+      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true, required: true },
+      { label: 'Contact Name', type: 'text', placeholder: 'Full name', required: true },
+      { label: 'Email Address', type: 'email', placeholder: 'your@company.com', required: true },
+      { label: 'Lease Category', type: 'select', options: ['Luxury Flagship', 'Retail Flagship', 'Mid-Tier Retail', 'Food & Beverage', 'Pop-Up (Short-Term)', 'Entertainment Concept'], required: true },
       { label: 'Target Square Footage', type: 'select', options: ['Under 1,000 sq ft', '1,000 – 3,000 sq ft', '3,000 – 10,000 sq ft', '10,000+ sq ft'] },
       { label: 'Message', type: 'textarea', placeholder: 'Tell us about your brand and what you\'re looking for...', span: true },
     ],
@@ -1567,10 +1567,10 @@ const modals = {
     title: 'Explore Brand Partnerships',
     sub: 'We work with global brands on customized sponsorship structures. Let\'s find the right platform for you at American Dream.',
     fields: [
-      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true },
-      { label: 'Contact Name', type: 'text', placeholder: 'Full name' },
-      { label: 'Email Address', type: 'email', placeholder: 'your@company.com' },
-      { label: 'Partnership Interest', type: 'select', options: ['Presenting Partner', 'Premier Partner', 'Brand Activation (Pop-Up)', 'Event Sponsorship', 'Digital / Media Placement'] },
+      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true, required: true },
+      { label: 'Contact Name', type: 'text', placeholder: 'Full name', required: true },
+      { label: 'Email Address', type: 'email', placeholder: 'your@company.com', required: true },
+      { label: 'Partnership Interest', type: 'select', options: ['Presenting Partner', 'Premier Partner', 'Brand Activation (Pop-Up)', 'Event Sponsorship', 'Digital / Media Placement'], required: true },
       { label: 'Estimated Budget Range', type: 'select', options: ['Under $50K', '$50K – $250K', '$250K – $1M', '$1M+', 'Let\'s Discuss'] },
       { label: 'Message', type: 'textarea', placeholder: 'Describe your activation goals...', span: true },
     ],
@@ -1580,10 +1580,10 @@ const modals = {
     title: 'Book an Event',
     sub: 'American Dream\'s events team manages everything from intimate activations to 10,000-person spectaculars. Tell us about your event.',
     fields: [
-      { label: 'Event Name / Type', type: 'text', placeholder: 'e.g. Product Launch, Concert, Corporate Summit', span: true },
-      { label: 'Company / Organizer', type: 'text', placeholder: 'Organization name' },
-      { label: 'Contact Email', type: 'email', placeholder: 'your@email.com' },
-      { label: 'Expected Attendance', type: 'select', options: ['Under 500', '500 – 2,000', '2,000 – 5,000', '5,000 – 10,000', '10,000+'] },
+      { label: 'Event Name / Type', type: 'text', placeholder: 'e.g. Product Launch, Concert, Corporate Summit', span: true, required: true },
+      { label: 'Company / Organizer', type: 'text', placeholder: 'Organization name', required: true },
+      { label: 'Contact Email', type: 'email', placeholder: 'your@email.com', required: true },
+      { label: 'Expected Attendance', type: 'select', options: ['Under 500', '500 – 2,000', '2,000 – 5,000', '5,000 – 10,000', '10,000+'], required: true },
       { label: 'Preferred Date Range', type: 'text', placeholder: 'e.g. Q3 2025, flexible' },
       { label: 'Additional Details', type: 'textarea', placeholder: 'Venue preferences, technical requirements, questions...', span: true },
     ],
@@ -1605,9 +1605,9 @@ function openModal(type) {
       html += `<div class="form-group" style="margin-bottom:16px;">
         <label>${f.label}</label>`;
       if (f.type === 'textarea') {
-        html += `<textarea placeholder="${f.placeholder || ''}">${''}</textarea>`;
+        html += `<textarea placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''}>${''}</textarea>`;
       } else {
-        html += `<input type="${f.type}" placeholder="${f.placeholder || ''}"/>`;
+        html += `<input type="${f.type}" placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''}/>`;
       }
       html += `</div>`;
       i++;
@@ -1616,24 +1616,24 @@ function openModal(type) {
       html += `<div class="form-row">
         <div class="form-group"><label>${f.label}</label>`;
       if (f.type === 'select') {
-        html += `<select>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+        html += `<select ${f.required ? 'required' : ''}>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
       } else {
-        html += `<input type="${f.type}" placeholder="${f.placeholder||''}"/>`;
+        html += `<input type="${f.type}" placeholder="${f.placeholder||''}" ${f.required ? 'required' : ''}/>`;
       }
       html += `</div><div class="form-group"><label>${f2.label}</label>`;
       if (f2.type === 'select') {
-        html += `<select>${f2.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+        html += `<select ${f2.required ? 'required' : ''}>${f2.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
       } else {
-        html += `<input type="${f2.type}" placeholder="${f2.placeholder||''}"/>`;
+        html += `<input type="${f2.type}" placeholder="${f2.placeholder||''}" ${f2.required ? 'required' : ''}/>`;
       }
       html += `</div></div>`;
       i += 2;
     } else {
       html += `<div class="form-group" style="margin-bottom:16px;"><label>${f.label}</label>`;
       if (f.type === 'select') {
-        html += `<select>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+        html += `<select ${f.required ? 'required' : ''}>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
       } else {
-        html += `<input type="${f.type}" placeholder="${f.placeholder||''}"/>`;
+        html += `<input type="${f.type}" placeholder="${f.placeholder||''}" ${f.required ? 'required' : ''}/>`;
       }
       html += `</div>`;
       i++;
