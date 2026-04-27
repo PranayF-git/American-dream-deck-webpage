@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>American Dream — The New Standard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #8A6B2A;
+  --black: #080808;
+  --deep: #0D0D0D;
+  --surface: #121212;
+  --surface2: #1A1A1A;
+  --white: #F5F0E8;
+  --white-dim: rgba(245,240,232,0.6);
+  --white-faint: rgba(245,240,232,0.15);
+  --accent: #E04030;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed; width: 40px; height: 40px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+body:hover .cursor { width: 10px; height: 10px; }
+
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+  transition: background 0.4s;
+}
+nav.scrolled { background: rgba(8,8,8,0.97); border-bottom: 1px solid rgba(201,168,76,0.15); }
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 300; letter-spacing: 0.15em;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--white-dim); text-decoration: none;
+  transition: color 0.2s; cursor: none;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--black); background: var(--gold);
+  border: none; padding: 10px 24px; cursor: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: scale(1.02); }
+
+/* Section base */
+section { min-height: 100vh; position: relative; overflow: hidden; }
+
+/* ── HERO ── */
+#hero {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--black);
+}
+.hero-video-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 40%, #0A0A08 100%);
+  overflow: hidden;
+}
+.hero-video-bg video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -1;
+}
+/* Animated geometric lines */
+.hero-video-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: 
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px);
+  animation: gridDrift 30s linear infinite;
+}
+.hero-video-bg::after {
+  content: ''; position: absolute; inset: -50%;
+  background: radial-gradient(ellipse at 60% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(224,64,48,0.07) 0%, transparent 40%);
+  animation: radialPulse 8s ease-in-out infinite alternate;
+}
+@keyframes gridDrift { to { transform: translate(80px, 80px); } }
+@keyframes radialPulse { 
+  from { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  to { transform: scale(1.1) rotate(5deg); opacity: 1; }
+}
+
+/* Particle dots */
+.particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+  position: absolute; width: 2px; height: 2px;
+  background: var(--gold); border-radius: 50%; opacity: 0;
+  animation: float linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) translateX(calc(var(--drift) * 1px)); opacity: 0; }
+}
+
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 24px; max-width: 1100px;
+  animation: heroReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 60px; height: 1px; background: var(--gold); opacity: 0.5;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 130px);
+  font-weight: 300; line-height: 0.9;
+  color: var(--white); letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.hero-title em {
+  font-style: italic; color: var(--gold);
+  display: block; font-size: 0.85em;
+}
+.hero-sub {
+  font-family: var(--font-sans); font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--white-dim); margin-bottom: 56px; margin-top: 20px;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 60px;
+  margin-bottom: 60px; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+  color: var(--gold); display: block; line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--white-dim); display: block; margin-top: 6px;
+}
+.hero-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: var(--gold); color: var(--black);
+  border: none; padding: 16px 40px; cursor: none;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-ghost {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(245,240,232,0.3); padding: 16px 40px; cursor: none;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 3; text-align: center; opacity: 0;
+  animation: fadeInUp 1s ease 2s forwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 0.6; transform: translateX(-50%) translateY(0); }
+}
+.scroll-hint span {
+  display: block; font-family: var(--font-sans); font-size: 9px;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--white-dim); margin-bottom: 8px;
+}
+.scroll-line {
+  width: 1px; height: 50px; background: var(--gold); margin: 0 auto;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.6; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+
+/* ── SECTION HEADER STYLE ── */
+.section-header {
+  text-align: center; margin-bottom: 80px;
+}
+.section-eyebrow {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px); font-weight: 300;
+  color: var(--white); line-height: 1.05;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-body {
+  font-family: var(--font-body); font-size: 16px; font-weight: 300;
+  color: var(--white-dim); line-height: 1.8; max-width: 600px; margin: 24px auto 0;
+}
+
+/* ── WHY AMERICAN DREAM ── */
+#why {
+  background: var(--deep);
+  padding: 120px 48px;
+}
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; max-width: 1300px; margin: 0 auto;
+  align-items: center;
+}
+.why-visual {
+  position: relative; height: 600px; overflow: hidden;
+}
+.why-img-placeholder {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1A1A1A, #0D0D0D);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+/* Simulated aerial/architectural visual */
+.why-img-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.15) 0%, transparent 55%),
+    linear-gradient(180deg, transparent 30%, rgba(8,8,8,0.8) 100%);
+}
+.mock-building {
+  position: relative; z-index: 1; text-align: center;
+}
+.mock-building svg { width: 320px; height: 320px; opacity: 0.9; }
+.why-badge {
+  position: absolute; right: -20px; top: 60px;
+  background: var(--gold); color: var(--black);
+  padding: 20px 24px; z-index: 2;
+}
+.why-badge-num {
+  font-family: var(--font-display); font-size: 44px; font-weight: 300;
+  display: block; line-height: 1;
+}
+.why-badge-text {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-top: 4px;
+}
+.why-content { padding: 60px 80px; }
+.why-content .section-header { text-align: left; margin-bottom: 48px; }
+.why-facts { display: flex; flex-direction: column; gap: 28px; }
+.why-fact { display: flex; gap: 24px; align-items: flex-start; }
+.why-fact-icon {
+  width: 44px; height: 44px; border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--gold); font-size: 18px;
+}
+.why-fact-content {}
+.why-fact-title {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--white); margin-bottom: 4px;
+}
+.why-fact-body {
+  font-family: var(--font-body); font-size: 14px; font-weight: 300;
+  color: var(--white-dim); line-height: 1.6;
+}
+
+/* ── NUMBERS BAND ── */
+#numbers {
+  background: var(--gold);
+  padding: 80px 48px;
+  min-height: auto;
+}
+.numbers-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; max-width: 1300px; margin: 0 auto;
+}
+.number-item {
+  text-align: center; padding: 0 20px;
+  border-right: 1px solid rgba(8,8,8,0.2);
+}
+.number-item:last-child { border-right: none; }
+.number-val {
+  font-family: var(--font-display); font-size: clamp(40px, 4vw, 62px);
+  font-weight: 300; color: var(--black); display: block; line-height: 1;
+}
+.number-label {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(8,8,8,0.65); display: block; margin-top: 8px;
+}
+
+/* ── ATTRACTIONS ── */
+#attractions {
+  background: var(--black);
+  padding: 120px 48px;
+}
+.attractions-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; max-width: 1300px; margin: 0 auto;
+}
+.attraction-card {
+  position: relative; overflow: hidden; cursor: none;
+  aspect-ratio: 3/4;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.attraction-card:hover { transform: scale(1.02); z-index: 2; }
+.attraction-card:hover .attraction-overlay { opacity: 1; }
+.attraction-card:hover .attraction-img { transform: scale(1.05); }
+.attraction-img {
+  position: absolute; inset: 0;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.attraction-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.3) 60%, transparent 100%);
+  opacity: 0.7; transition: opacity 0.4s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 36px 32px;
+}
+.attraction-tag {
+  font-family: var(--font-sans); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.attraction-name {
+  font-family: var(--font-display); font-size: 28px; font-weight: 300;
+  color: var(--white); line-height: 1.1; margin-bottom: 12px;
+}
+.attraction-desc {
+  font-family: var(--font-body); font-size: 13px; font-weight: 300;
+  color: var(--white-dim); line-height: 1.6; opacity: 0;
+  transform: translateY(10px); transition: all 0.3s 0.1s;
+}
+.attraction-card:hover .attraction-desc { opacity: 1; transform: translateY(0); }
+
+/* Attraction image placeholders */
+.bg-nickelodeon {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF4500 30%, #1A0A1A 80%);
+}
+.bg-nickelodeon::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 50% 40%, rgba(255,107,53,0.4) 0%, transparent 65%);
+}
+.bg-waterpark {
+  background: linear-gradient(135deg, #0040A0 0%, #0080FF 40%, #00C0FF 70%, #001030 100%);
+}
+.bg-waterpark::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 40% 60%, rgba(0,192,255,0.3) 0%, transparent 60%);
+}
+.bg-bigsnow {
+  background: linear-gradient(160deg, #E8F4FF 0%, #A0C8F0 40%, #2060A0 80%, #080820 100%);
+}
+.bg-bigsnow::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 60% 30%, rgba(232,244,255,0.4) 0%, transparent 50%);
+}
+.bg-luxury {
+  background: linear-gradient(135deg, #1A1510 0%, #2E2410 40%, #8A6B2A 70%, #C9A84C 100%);
+}
+.bg-luxury::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.2) 0%, transparent 60%);
+}
+.bg-dining {
+  background: linear-gradient(135deg, #1A0808 0%, #401010 40%, #801818 70%, #B03030 100%);
+}
+.bg-dining::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 50% 60%, rgba(176,48,48,0.3) 0%, transparent 60%);
+}
+.bg-events {
+  background: linear-gradient(135deg, #080818 0%, #101030 40%, #2020A0 70%, #4040FF 100%);
+}
+.bg-events::before {
+  content: '';position:absolute;inset:0;
+  background: radial-gradient(circle at 50% 40%, rgba(64,64,255,0.3) 0%, transparent 60%);
+}
+
+/* Card icon */
+.card-icon {
+  position: absolute; top: 28px; left: 28px;
+  width: 50px; height: 50px; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8,8,8,0.5); border: 1px solid rgba(201,168,76,0.3);
+  z-index: 1;
+}
+
+/* Preloader */
+#preloader {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--black); z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 24px; font-family: var(--font-sans);
+}
+#preloader.hidden { display: none; }
+
+/* Events video bg */
+.events-video-bg {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+}
+.events-video-bg video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -1;
+}
+
+/* ── RETAIL LEASING ── */
+#retail {
+  background: var(--surface);
+  padding: 120px 48px;
+}
+.retail-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  max-width: 1300px; margin: 0 auto; align-items: start;
+}
+.retail-tiers { display: flex; flex-direction: column; gap: 4px; }
+.retail-tier {
+  background: var(--surface2); padding: 28px 32px;
+  border-left: 3px solid transparent;
+  transition: all 0.3s; cursor: none;
+  display: flex; align-items: center; gap: 24px;
+}
+.retail-tier:hover, .retail-tier.active {
+  border-left-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.retail-tier-label {
+  font-family: var(--font-sans); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 4px;
+}
+.retail-tier-name {
+  font-family: var(--font-display); font-size: 22px; font-weight: 300;
+  color: var(--white);
+}
+.retail-tier-detail {
+  font-family: var(--font-body); font-size: 13px; color: var(--white-dim);
+  margin-left: auto; text-align: right;
+}
+
+.retail-brands {
+  padding: 0;
+}
+.brands-eyebrow {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 24px; display: block;
+}
+.brand-list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 40px;
+}
+.brand-chip {
+  background: var(--surface2); padding: 14px 16px;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; color: var(--white-dim); text-align: center;
+  border: 1px solid transparent; transition: all 0.2s; cursor: none;
+}
+.brand-chip:hover { border-color: var(--gold); color: var(--gold); }
+.brand-chip.luxury { border-color: rgba(201,168,76,0.3); color: var(--gold-light); }
+.retail-cta-box {
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.25); padding: 32px;
+}
+.retail-cta-box h3 {
+  font-family: var(--font-display); font-size: 26px; font-weight: 300;
+  color: var(--white); margin-bottom: 12px;
+}
+.retail-cta-box p {
+  font-family: var(--font-body); font-size: 14px; color: var(--white-dim);
+  line-height: 1.6; margin-bottom: 24px;
+}
+
+/* ── SPONSORSHIP ── */
+#sponsorship {
+  background: var(--black);
+  padding: 120px 48px;
+}
+.sponsor-tiers-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2px; max-width: 1300px; margin: 0 auto;
+}
+.sponsor-tier {
+  padding: 48px 36px; position: relative; overflow: hidden; cursor: none;
+  transition: transform 0.3s;
+}
+.sponsor-tier:hover { transform: translateY(-4px); }
+.tier-presenting {
+  background: linear-gradient(135deg, #1A1510, #2A2010);
+  border: 1px solid var(--gold);
+}
+.tier-premier {
+  background: linear-gradient(135deg, #121212, #1A1A1A);
+  border: 1px solid rgba(245,240,232,0.12);
+}
+.tier-activation {
+  background: linear-gradient(135deg, #0D1020, #101520);
+  border: 1px solid rgba(245,240,232,0.12);
+}
+.tier-label {
+  font-family: var(--font-sans); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px; display: block;
+}
+.tier-name {
+  font-family: var(--font-display); font-size: 34px; font-weight: 300;
+  color: var(--white); margin-bottom: 20px; line-height: 1.1;
+}
+.tier-price {
+  font-family: var(--font-sans); font-size: 28px; font-weight: 300;
+  color: var(--gold); margin-bottom: 32px; display: block;
+}
+.tier-benefits { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+.tier-benefits li {
+  font-family: var(--font-body); font-size: 14px; color: var(--white-dim);
+  display: flex; align-items: flex-start; gap: 12px; line-height: 1.5;
+}
+.tier-benefits li::before {
+  content: '→'; color: var(--gold); flex-shrink: 0; margin-top: 1px;
+}
+.tier-flagship { background: rgba(201,168,76,0.08); }
+
+/* ── EVENTS ── */
+#events {
+  background: var(--surface);
+  padding: 120px 48px;
+}
+.events-layout {
+  max-width: 1300px; margin: 0 auto;
+}
+.events-showcase {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px;
+}
+.event-main {
+  position: relative; height: 520px; overflow: hidden;
+  background: linear-gradient(135deg, #080818 0%, #0D0D30 30%, #1A1A60 60%, #2020C0 100%);
+}
+.event-main::before {
+  content: ''; position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 50% 30%, rgba(100,100,255,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,100,50,0.2) 0%, transparent 40%);
+  animation: eventGlow 4s ease-in-out infinite alternate;
+}
+@keyframes eventGlow {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+.event-stage-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%);
+  font-size: 80px; z-index: 1;
+}
+.event-main-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 40px; z-index: 2;
+  background: linear-gradient(to top, rgba(8,8,8,0.98) 0%, transparent 100%);
+}
+.event-main-tag {
+  font-family: var(--font-sans); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px; display: block;
+}
+.event-main-title {
+  font-family: var(--font-display); font-size: 38px; font-weight: 300;
+  color: var(--white); line-height: 1.1; margin-bottom: 16px;
+}
+.event-main-body {
+  font-family: var(--font-body); font-size: 14px; color: var(--white-dim); line-height: 1.6;
+}
+.events-list { display: flex; flex-direction: column; gap: 4px; }
+.event-item {
+  padding: 24px 28px; background: var(--surface2);
+  border-left: 2px solid transparent; transition: all 0.25s; cursor: none;
+  display: flex; align-items: center; gap: 20px;
+}
+.event-item:hover { border-left-color: var(--gold); background: rgba(201,168,76,0.05); }
+.event-item-icon { font-size: 24px; width: 36px; flex-shrink: 0; text-align: center; }
+.event-item-name {
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); margin-bottom: 3px;
+}
+.event-item-detail {
+  font-family: var(--font-body); font-size: 12px; color: var(--white-dim);
+}
+.event-item-arrow { margin-left: auto; color: var(--gold); font-size: 18px; }
+
+/* Capacity callout */
+.capacity-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 60px;
+}
+.capacity-item {
+  background: var(--surface2); padding: 36px 28px; text-align: center;
+  border-bottom: 2px solid transparent; transition: border-color 0.3s; cursor: none;
+}
+.capacity-item:hover { border-bottom-color: var(--gold); }
+.capacity-num {
+  font-family: var(--font-display); font-size: 44px; font-weight: 300;
+  color: var(--gold); display: block; margin-bottom: 8px;
+}
+.capacity-desc {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-dim);
+}
+
+/* ── LOCATION ── */
+#location {
+  background: var(--black);
+  padding: 120px 48px;
+}
+.location-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  max-width: 1300px; margin: 0 auto; align-items: center;
+}
+.location-map-placeholder {
+  position: relative; height: 500px;
+  background: linear-gradient(135deg, #0A1020, #101830);
+  overflow: hidden;
+}
+.map-grid {
+  position: absolute; inset: 0;
+  background: 
+    repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(201,168,76,0.08) 30px),
+    repeating-linear-gradient(90deg, transparent, transparent 29px, rgba(201,168,76,0.08) 30px);
+}
+.map-dot {
+  position: absolute; width: 16px; height: 16px;
+  background: var(--gold); border-radius: 50%;
+  box-shadow: 0 0 20px rgba(201,168,76,0.6), 0 0 40px rgba(201,168,76,0.3);
+  animation: mapPulse 2.5s ease-in-out infinite;
+  top: 48%; left: 52%; transform: translate(-50%, -50%);
+}
+@keyframes mapPulse {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); box-shadow: 0 0 20px rgba(201,168,76,0.6), 0 0 40px rgba(201,168,76,0.3); }
+  50% { transform: translate(-50%,-50%) scale(1.3); box-shadow: 0 0 30px rgba(201,168,76,0.8), 0 0 60px rgba(201,168,76,0.4); }
+}
+.map-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.25);
+  top: 48%; left: 52%; transform: translate(-50%, -50%);
+  animation: ringExpand 3s ease-out infinite;
+}
+.map-ring:nth-child(2) { width: 100px; height: 100px; animation-delay: 0s; }
+.map-ring:nth-child(3) { width: 200px; height: 200px; animation-delay: 0.8s; }
+.map-ring:nth-child(4) { width: 320px; height: 320px; animation-delay: 1.6s; }
+@keyframes ringExpand {
+  0% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.15); }
+}
+.map-label {
+  position: absolute; background: var(--gold); color: var(--black);
+  font-family: var(--font-sans); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 10px;
+  top: calc(48% - 32px); left: calc(52% + 16px);
+}
+.map-nearby {
+  position: absolute; font-family: var(--font-sans); font-size: 9px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.4);
+}
+.nearby-nyc { top: 40%; left: 10%; }
+.nearby-metlife { bottom: 30%; right: 15%; }
+.nearby-airport { top: 20%; right: 20%; }
+
+.location-facts { display: flex; flex-direction: column; gap: 32px; }
+.location-fact { display: flex; gap: 20px; align-items: flex-start; }
+.location-fact-num {
+  font-family: var(--font-display); font-size: 40px; font-weight: 300;
+  color: var(--gold); line-height: 1; flex-shrink: 0; width: 80px;
+}
+.location-fact-info h4 {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); margin-bottom: 6px;
+}
+.location-fact-info p {
+  font-family: var(--font-body); font-size: 14px; color: var(--white-dim); line-height: 1.6;
+}
+
+/* ── CTA CLOSER ── */
+#cta {
+  background: var(--gold);
+  padding: 140px 48px;
+  min-height: auto;
+  text-align: center;
+}
+.cta-title {
+  font-family: var(--font-display); font-size: clamp(48px, 6vw, 90px);
+  font-weight: 300; color: var(--black); line-height: 1.0;
+  margin-bottom: 28px;
+}
+.cta-title em { font-style: italic; }
+.cta-sub {
+  font-family: var(--font-body); font-size: 18px; font-weight: 300;
+  color: rgba(8,8,8,0.65); max-width: 580px; margin: 0 auto 56px;
+  line-height: 1.7;
+}
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-dark {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: var(--black); color: var(--gold);
+  border: none; padding: 18px 48px; cursor: none;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-dark:hover { background: #1A1A1A; transform: translateY(-2px); }
+.btn-outline-dark {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; color: var(--black);
+  border: 1px solid rgba(8,8,8,0.4); padding: 18px 48px; cursor: none;
+  transition: all 0.25s; text-decoration: none; display: inline-block;
+}
+.btn-outline-dark:hover { background: rgba(8,8,8,0.1); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); padding: 60px 48px;
+  border-top: 1px solid rgba(201,168,76,0.15); min-height: auto;
+}
+.footer-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1300px; margin: 0 auto;
+}
+.footer-logo {
+  font-family: var(--font-display); font-size: 20px; font-weight: 300;
+  letter-spacing: 0.15em; color: var(--white);
+}
+.footer-logo span { color: var(--gold); }
+.footer-text {
+  font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--white-dim);
+}
+.footer-links { display: flex; gap: 32px; }
+.footer-links a {
+  font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--white-dim); text-decoration: none;
+  transition: color 0.2s; cursor: none;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ── MODAL / OVERLAY ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(8,8,8,0.92); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--surface); max-width: 600px; width: 90%;
+  padding: 60px; position: relative;
+  border: 1px solid rgba(201,168,76,0.25);
+  transform: translateY(20px); transition: transform 0.3s;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 24px; right: 24px;
+  background: none; border: none; color: var(--white-dim);
+  font-size: 24px; cursor: none; transition: color 0.2s;
+}
+.modal-close:hover { color: var(--gold); }
+.modal-title {
+  font-family: var(--font-display); font-size: 36px; font-weight: 300;
+  color: var(--white); margin-bottom: 12px;
+}
+.modal-sub {
+  font-family: var(--font-body); font-size: 14px; color: var(--white-dim);
+  line-height: 1.6; margin-bottom: 36px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-family: var(--font-sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+}
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--surface2); border: 1px solid rgba(245,240,232,0.12);
+  color: var(--white); font-family: var(--font-body); font-size: 14px;
+  padding: 14px 16px; outline: none; cursor: none;
+  transition: border-color 0.2s; width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group select { appearance: none; }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-submit {
+  width: 100%; margin-top: 8px;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  background: var(--gold); color: var(--black);
+  border: none; padding: 18px; cursor: none;
+  transition: background 0.2s;
+}
+.form-submit:hover { background: var(--gold-light); }
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── NAV TABS ── */
+.nav-tab-bar {
+  display: flex; gap: 0; border-bottom: 1px solid rgba(201,168,76,0.2);
+  margin-bottom: 60px; max-width: 1300px; margin-left: auto; margin-right: auto;
+}
+.nav-tab {
+  font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--white-dim); padding: 16px 28px; cursor: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none;
+}
+.nav-tab.active, .nav-tab:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #why .why-grid, .retail-layout, .location-layout { grid-template-columns: 1fr; }
+  .why-content { padding: 40px 24px; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .number-item { border-right: none; border-bottom: 1px solid rgba(8,8,8,0.2); padding: 20px; }
+  .attractions-grid { grid-template-columns: 1fr 1fr; }
+  .sponsor-tiers-grid { grid-template-columns: 1fr; }
+  .events-showcase { grid-template-columns: 1fr; }
+  .capacity-row { grid-template-columns: repeat(2, 1fr); }
+  section, #hero, #why, #attractions, #retail, #sponsorship, #events, #location { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 600px) {
+  .attractions-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 28px; }
+  .brand-list { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  footer .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+}
+
+/* Gold shimmer on logo */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-gold {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">Loading American Dream...</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#hero">AMERICAN <span>DREAM</span></a>
+  <ul class="nav-links">
+    <li><a href="#why">Overview</a></li>
+    <li><a href="#attractions">Experience</a></li>
+    <li><a href="#retail">Leasing</a></li>
+    <li><a href="#sponsorship">Sponsorship</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('leasing')">Inquire Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/854214/854214-hd_1920_1080_24fps.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">East Rutherford, New Jersey · 7 Miles from Manhattan</div>
+    <h1 class="hero-title">
+      America's<br>
+      <em>Greatest</em><br>
+      Destination
+    </h1>
+    <p class="hero-sub">3 Million Sq Ft of Retail · Entertainment · Possibility</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">40M</span>
+        <span class="hero-stat-label">Annual Visitors</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">450+</span>
+        <span class="hero-stat-label">Retail Tenants</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">55%</span>
+        <span class="hero-stat-label">Entertainment Space</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">$6B</span>
+        <span class="hero-stat-label">Development Value</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#retail" class="btn-primary">Explore Leasing</a>
+      <a href="#sponsorship" class="btn-ghost">Partnership Opportunities</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Discover More</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NUMBERS BAND -->
+<div id="numbers" style="min-height:auto;">
+  <div class="numbers-grid">
+    <div class="number-item reveal">
+      <span class="number-val">3M</span>
+      <span class="number-label">Square Feet</span>
+    </div>
+    <div class="number-item reveal reveal-delay-1">
+      <span class="number-val">125</span>
+      <span class="number-label">Avg. Dwell Minutes</span>
+    </div>
+    <div class="number-item reveal reveal-delay-2">
+      <span class="number-val">100M</span>
+      <span class="number-label">Cars Pass Annually</span>
+    </div>
+    <div class="number-item reveal reveal-delay-3">
+      <span class="number-val">65M</span>
+      <span class="number-label">NYC-Area Tourists/Year</span>
+    </div>
+    <div class="number-item reveal reveal-delay-4">
+      <span class="number-val">+40%</span>
+      <span class="number-label">YoY Visit Growth</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY AMERICAN DREAM -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-visual">
+      <div class="why-img-placeholder">
+        <div class="mock-building">
+          <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stylized aerial-ish building silhouette -->
+            <rect x="60" y="120" width="200" height="140" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+            <rect x="80" y="100" width="60" height="160" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            <rect x="180" y="90" width="50" height="170" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            <!-- Dome / water park -->
+            <ellipse cx="160" cy="120" rx="80" ry="40" fill="rgba(0,128,255,0.12)" stroke="rgba(0,150,255,0.4)" stroke-width="1"/>
+            <ellipse cx="160" cy="120" rx="60" ry="30" fill="rgba(0,128,255,0.08)" stroke="rgba(0,150,255,0.3)" stroke-width="1"/>
+            <!-- Snow dome -->
+            <ellipse cx="90" cy="160" rx="35" ry="20" fill="rgba(200,230,255,0.12)" stroke="rgba(200,230,255,0.4)" stroke-width="1"/>
+            <!-- Connecting lines -->
+            <line x1="60" y1="160" x2="260" y2="160" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="160" y1="100" x2="160" y2="260" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Corner labels -->
+            <text x="30" y="270" fill="rgba(201,168,76,0.5)" font-size="8" font-family="sans-serif" letter-spacing="1">NJ MEADOWLANDS</text>
+            <text x="200" y="80" fill="rgba(255,255,255,0.3)" font-size="7" font-family="sans-serif">METLIFE STADIUM →</text>
+            <!-- Gold center marker -->
+            <circle cx="160" cy="160" r="6" fill="#C9A84C"/>
+            <circle cx="160" cy="160" r="14" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.5"/>
+            <circle cx="160" cy="160" r="24" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.25"/>
+          </svg>
+        </div>
+      </div>
+      <div class="why-badge">
+        <span class="why-badge-num">#2</span>
+        <span class="why-badge-text">Largest Mall<br>in America</span>
+      </div>
+    </div>
+    <div class="why-content">
+      <div class="section-header">
+        <span class="section-eyebrow">Why American Dream</span>
+        <h2 class="section-title">Not a Mall.<br><em>A Platform.</em></h2>
+        <p class="section-body">American Dream is America's most ambitious retail and entertainment complex — redefining what a destination can be for the 21st century consumer.</p>
+      </div>
+      <div class="why-facts">
+        <div class="why-fact reveal">
+          <div class="why-fact-icon">🗽</div>
+          <div class="why-fact-content">
+            <div class="why-fact-title">Gateway to the World's Most Valuable Market</div>
+            <div class="why-fact-body">7 miles from Midtown Manhattan. Direct NJ Transit express service from Port Authority. 100 million vehicles pass the property annually.</div>
+          </div>
+        </div>
+        <div class="why-fact reveal reveal-delay-1">
+          <div class="why-fact-icon">🎯</div>
+          <div class="why-fact-content">
+            <div class="why-fact-title">Unprecedented Dwell Time</div>
+            <div class="why-fact-body">Visitors average 125 minutes on property — 2× the national mall average — because American Dream gives them reasons to stay, not just shop.</div>
+          </div>
+        </div>
+        <div class="why-fact reveal reveal-delay-2">
+          <div class="why-fact-icon">📈</div>
+          <div class="why-fact-content">
+            <div class="why-fact-title">Explosive Momentum</div>
+            <div class="why-fact-body">Visits up 40% year-over-year since 2022. Nearly 90% leased. The most dynamic commercial property on the East Coast.</div>
+          </div>
+        </div>
+        <div class="why-fact reveal reveal-delay-3">
+          <div class="why-fact-icon">🛍️</div>
+          <div class="why-fact-content">
+            <div class="why-fact-title">Tax-Free Shopping Advantage</div>
+            <div class="why-fact-body">New Jersey's 0% sales tax on clothing and footwear makes American Dream the single most compelling luxury shopping destination in the tri-state area.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section id="attractions">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Experiences</span>
+    <h2 class="section-title">World Records.<br><em>Under One Roof.</em></h2>
+    <p class="section-body">American Dream houses attractions that have no parallel on Earth. These are the reasons 40 million people make the journey every year.</p>
+  </div>
+  <div class="attractions-grid">
+    <div class="attraction-card reveal">
+      <div class="attraction-img bg-nickelodeon"></div>
+      <div class="card-icon">🎢</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">World Record</div>
+        <div class="attraction-name">Nickelodeon Universe</div>
+        <div class="attraction-desc">The largest indoor theme park in the Western Hemisphere. 35+ rides across 8.5 acres, including the steepest roller coaster drop in North America at 121.5°.</div>
+      </div>
+    </div>
+    <div class="attraction-card reveal reveal-delay-1">
+      <div class="attraction-img bg-waterpark"></div>
+      <div class="card-icon">🌊</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">North America's Largest</div>
+        <div class="attraction-name">DreamWorks Water Park</div>
+        <div class="attraction-desc">North America's largest indoor water park with the world's largest indoor wave pool at 1.5 acres, 40+ slides, and a 142-foot body slide. Open 365 days a year.</div>
+      </div>
+    </div>
+    <div class="attraction-card reveal reveal-delay-2">
+      <div class="attraction-img bg-bigsnow"></div>
+      <div class="card-icon">⛷️</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">One of a Kind</div>
+        <div class="attraction-name">Big SNOW</div>
+        <div class="attraction-desc">America's only indoor real-snow ski and snowboard slope. Maintained at -5°C. A 300-meter run with 60-meter vertical drop — available every single day of the year.</div>
+      </div>
+    </div>
+    <div class="attraction-card reveal">
+      <div class="attraction-img bg-luxury"></div>
+      <div class="card-icon">💎</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">Luxury Wing</div>
+        <div class="attraction-name">Designer Row</div>
+        <div class="attraction-desc">Gucci. Louis Vuitton. Tiffany. Prada. Yves Saint Laurent. The most complete luxury retail environment in the tri-state area — with zero sales tax on every purchase.</div>
+      </div>
+    </div>
+    <div class="attraction-card reveal reveal-delay-1">
+      <div class="attraction-img bg-dining"></div>
+      <div class="card-icon">🍽️</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">Culinary Destination</div>
+        <div class="attraction-name">Dining & Lifestyle</div>
+        <div class="attraction-desc">100+ restaurants ranging from fast-casual to fine dining. A kosher food hall — first of its kind. A 38,000 sq ft gourmet food court. Food as a reason to visit, not an afterthought.</div>
+      </div>
+    </div>
+    <div class="attraction-card reveal reveal-delay-2">
+      <div class="attraction-img bg-events"></div>
+      <div class="card-icon">🎤</div>
+      <div class="attraction-overlay">
+        <div class="attraction-tag">Event Platform</div>
+        <div class="attraction-name">Live Events & Activations</div>
+        <div class="attraction-desc">From NHL games to ArenaBowl. From brand activations to celebrity appearances. American Dream is a global stage — and it's available for your next event.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RETAIL LEASING -->
+<section id="retail">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Retail Leasing</span>
+      <h2 class="section-title">Find Your<br><em>Perfect Space.</em></h2>
+    </div>
+  </div>
+  <div class="retail-layout">
+    <div>
+      <div class="nav-tab-bar" style="margin-bottom:28px;">
+        <button class="nav-tab active" onclick="setTier(this,'luxury')">Luxury</button>
+        <button class="nav-tab" onclick="setTier(this,'flagship')">Flagship</button>
+        <button class="nav-tab" onclick="setTier(this,'retail')">Retail</button>
+        <button class="nav-tab" onclick="setTier(this,'popup')">Pop-Up</button>
+      </div>
+      <div class="retail-tiers" id="tierContent">
+        <!-- Luxury tier -->
+        <div class="retail-tier active" data-tier="luxury">
+          <div>
+            <span class="retail-tier-label">Category</span>
+            <div class="retail-tier-name">Luxury Flagship</div>
+          </div>
+          <div class="retail-tier-detail">
+            <div style="font-family:var(--font-display);font-size:20px;color:var(--gold);">5,000–20,000</div>
+            <div style="font-size:11px;color:var(--white-dim);letter-spacing:0.1em;">sq ft available</div>
+          </div>
+        </div>
+        <div class="retail-tier" data-tier="luxury">
+          <div>
+            <span class="retail-tier-label">Prime Location</span>
+            <div class="retail-tier-name">Luxury Wing, Level 2</div>
+          </div>
+          <div class="retail-tier-detail">
+            <div style="font-family:var(--font-sans);font-size:12px;color:var(--white-dim);">Adjacent to Gucci,<br>LV, Tiffany</div>
+          </div>
+        </div>
+        <div class="retail-tier" data-tier="luxury">
+          <div>
+            <span class="retail-tier-label">Footfall</span>
+            <div class="retail-tier-name">High Net-Worth Traffic</div>
+          </div>
+          <div class="retail-tier-detail">
+            <div style="font-family:var(--font-display);font-size:20px;color:var(--gold);">40M+</div>
+            <div style="font-size:11px;color:var(--white-dim);letter-spacing:0.1em;">annual visitors</div>
+          </div>
+        </div>
+        <div class="retail-tier" data-tier="luxury">
+          <div>
+            <span class="retail-tier-label">Tax Advantage</span>
+            <div class="retail-tier-name">0% NJ Sales Tax</div>
+          </div>
+          <div class="retail-tier-detail">
+            <div style="font-family:var(--font-sans);font-size:12px;color:var(--gold);">On Clothing &<br>Footwear</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:32px;padding:28px;background:var(--surface2);border-left:3px solid var(--gold);">
+        <p style="font-family:var(--font-display);font-size:22px;font-weight:300;color:var(--white);font-style:italic;line-height:1.4;">
+          "The highest-income consumer base in the country, steps from New York City, with no competitive tax drag."
+        </p>
+        <p style="font-family:var(--font-sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:12px;">
+          — Cushman & Wakefield, Senior Director of Retail
+        </p>
+      </div>
+    </div>
+
+    <div class="retail-brands reveal">
+      <span class="brands-eyebrow">Current Tenant Roster</span>
+      <div class="brand-list">
+        <div class="brand-chip luxury">Gucci</div>
+        <div class="brand-chip luxury">Louis Vuitton</div>
+        <div class="brand-chip luxury">Tiffany & Co.</div>
+        <div class="brand-chip luxury">Prada</div>
+        <div class="brand-chip luxury">YSL</div>
+        <div class="brand-chip">Apple</div>
+        <div class="brand-chip">Zara</div>
+        <div class="brand-chip">H&M</div>
+        <div class="brand-chip">Uniqlo</div>
+        <div class="brand-chip">Primark</div>
+        <div class="brand-chip">Sephora</div>
+        <div class="brand-chip">Toys R Us</div>
+        <div class="brand-chip">lululemon</div>
+        <div class="brand-chip">Nike</div>
+        <div class="brand-chip">Best Buy</div>
+      </div>
+      <div class="retail-cta-box">
+        <h3>Ready to Secure Your Space?</h3>
+        <p>American Dream is 90% leased and growing. Prime luxury wing and flagship positions move fast. Our leasing team is ready to walk you through available spaces now.</p>
+        <button class="btn-primary" onclick="openModal('leasing')" style="cursor:none;">Request Leasing Information →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORSHIP -->
+<section id="sponsorship">
+  <div class="section-header reveal" style="max-width:1300px;margin:0 auto 80px;">
+    <span class="section-eyebrow">Brand Partnerships</span>
+    <h2 class="section-title">Your Brand.<br><em>40 Million Witnesses.</em></h2>
+    <p class="section-body">American Dream is America's most-visited entertainment destination. Position your brand at the center of it.</p>
+  </div>
+  <div class="sponsor-tiers-grid">
+    <div class="sponsor-tier tier-presenting reveal">
+      <span class="tier-label">Flagship Tier</span>
+      <div class="tier-name">Presenting<br>Partner</div>
+      <span class="tier-price">Custom Investment</span>
+      <ul class="tier-benefits">
+        <li>Naming rights to a venue, event series, or zone</li>
+        <li>Category exclusivity across the property</li>
+        <li>Integrated presence across all marketing channels</li>
+        <li>Branded programming and content creation</li>
+        <li>On-site branded flagship experience space</li>
+        <li>VIP access and hospitality packages</li>
+        <li>Co-branded events with 10M+ impression guarantee</li>
+      </ul>
+      <button class="btn-primary" onclick="openModal('sponsorship')" style="cursor:none;">Discuss Presenting Partnership</button>
+    </div>
+    <div class="sponsor-tier tier-premier reveal reveal-delay-1">
+      <span class="tier-label">Premier Tier</span>
+      <div class="tier-name">Premier<br>Partner</div>
+      <span class="tier-price">Starting $500K</span>
+      <ul class="tier-benefits">
+        <li>Prominent branded installation in high-traffic zone</li>
+        <li>Digital OOH placement across internal screens</li>
+        <li>Inclusion in American Dream marketing materials</li>
+        <li>Priority access to event programming</li>
+        <li>Product sampling and activation rights</li>
+        <li>Quarterly performance reporting</li>
+      </ul>
+      <button class="btn-ghost" onclick="openModal('sponsorship')" style="cursor:none;">Explore Premier Tier</button>
+    </div>
+    <div class="sponsor-tier tier-activation reveal reveal-delay-2">
+      <span class="tier-label">Activation Tier</span>
+      <div class="tier-name">Brand<br>Activation</div>
+      <span class="tier-price">Starting $50K</span>
+      <ul class="tier-benefits">
+        <li>Pop-up activation space (7–30 day bookings)</li>
+        <li>Social media amplification through AD channels</li>
+        <li>On-site sampling and experiential marketing</li>
+        <li>Product launch platform with built-in foot traffic</li>
+        <li>Custom event tie-in opportunities</li>
+      </ul>
+      <button class="btn-ghost" onclick="openModal('sponsorship')" style="cursor:none;">Book an Activation</button>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="events-video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/31540265/13442343_1920_1080_30fps.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="section-header reveal" style="max-width:1300px;margin:0 auto 80px;">
+    <span class="section-eyebrow">Event Platform</span>
+    <h2 class="section-title">The Stage<br><em>Is Yours.</em></h2>
+    <p class="section-body">From intimate product launches to 10,000-person concerts — American Dream's venues and infrastructure make the impossible routine.</p>
+  </div>
+  <div class="events-layout">
+    <div class="events-showcase">
+      <div class="event-main reveal">
+        <div class="event-stage-icon">🎤</div>
+        <div class="event-main-content">
+          <span class="event-main-tag">Live Platform</span>
+          <div class="event-main-title">America's Indoor<br>Event Stage</div>
+          <p class="event-main-body">MetLife Stadium next door. NHL-regulation ice rink on-site. 18 acres of event-ready indoor space. American Dream has hosted ArenaBowl, professional hockey, and brand activations reaching millions. Every event becomes a media moment.</p>
+        </div>
+      </div>
+      <div class="events-list reveal reveal-delay-1">
+        <div class="event-item">
+          <div class="event-item-icon">🏒</div>
+          <div>
+            <div class="event-item-name">Sports & Athletic Events</div>
+            <div class="event-item-detail">NHL-regulation rink · ArenaBowl XXXIII hosted 2024 · PHF hockey</div>
+          </div>
+          <div class="event-item-arrow">→</div>
+        </div>
+        <div class="event-item">
+          <div class="event-item-icon">🎵</div>
+          <div>
+            <div class="event-item-name">Concerts & Performances</div>
+            <div class="event-item-detail">Indoor venues · Controlled environment · Year-round availability</div>
+          </div>
+          <div class="event-item-arrow">→</div>
+        </div>
+        <div class="event-item">
+          <div class="event-item-icon">🚀</div>
+          <div>
+            <div class="event-item-name">Product Launches</div>
+            <div class="event-item-detail">Built-in consumer audience · Media amplification · High-conversion foot traffic</div>
+          </div>
+          <div class="event-item-arrow">→</div>
+        </div>
+        <div class="event-item">
+          <div class="event-item-icon">🤝</div>
+          <div>
+            <div class="event-item-name">Corporate & Convention</div>
+            <div class="event-item-detail">Multi-space booking · AV infrastructure · Hospitality tie-ins</div>
+          </div>
+          <div class="event-item-arrow">→</div>
+        </div>
+        <div class="event-item">
+          <div class="event-item-icon">🎬</div>
+          <div>
+            <div class="event-item-name">Brand Activations</div>
+            <div class="event-item-detail">Experiential spaces · High-dwell audience · Photo & social-ready environments</div>
+          </div>
+          <div class="event-item-arrow">→</div>
+        </div>
+        <div class="event-item" style="margin-top:8px;background:var(--black);">
+          <div class="event-item-icon">📅</div>
+          <div>
+            <div class="event-item-name">Check Availability</div>
+            <div class="event-item-detail">Our events team will respond within 24 hours</div>
+          </div>
+          <button class="btn-primary" onclick="openModal('events')" style="font-size:10px;padding:10px 18px;cursor:none;margin-left:auto;">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="capacity-row">
+      <div class="capacity-item reveal">
+        <span class="capacity-num">18</span>
+        <span class="capacity-desc">Acres of Event Space</span>
+      </div>
+      <div class="capacity-item reveal reveal-delay-1">
+        <span class="capacity-num">10K+</span>
+        <span class="capacity-desc">Indoor Capacity</span>
+      </div>
+      <div class="capacity-item reveal reveal-delay-2">
+        <span class="capacity-num">365</span>
+        <span class="capacity-desc">Days Available</span>
+      </div>
+      <div class="capacity-item reveal reveal-delay-3">
+        <span class="capacity-num">NYC</span>
+        <span class="capacity-desc">Media Market Access</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-header reveal" style="max-width:1300px;margin:0 auto 80px;">
+    <span class="section-eyebrow">Location & Access</span>
+    <h2 class="section-title">At the Center<br><em>of Everything.</em></h2>
+  </div>
+  <div class="location-layout">
+    <div class="location-map-placeholder reveal">
+      <div class="map-grid"></div>
+      <div class="map-ring"></div>
+      <div class="map-ring"></div>
+      <div class="map-ring"></div>
+      <div class="map-dot"></div>
+      <div class="map-label">AMERICAN DREAM</div>
+      <div class="map-nearby nearby-nyc">← NEW YORK CITY · 7 MI</div>
+      <div class="map-nearby nearby-metlife">METLIFE STADIUM →</div>
+      <div class="map-nearby nearby-airport">↑ TETERBORO AIRPORT</div>
+    </div>
+    <div class="location-facts">
+      <div class="location-fact reveal">
+        <div class="location-fact-num">7</div>
+        <div class="location-fact-info">
+          <h4>Miles from Manhattan</h4>
+          <p>20-30 minutes from Midtown via Lincoln Tunnel. NJ Transit express service direct from Port Authority. Guests arrive fresh, not fatigued.</p>
+        </div>
+      </div>
+      <div class="location-fact reveal reveal-delay-1">
+        <div class="location-fact-num">100M</div>
+        <div class="location-fact-info">
+          <h4>Annual Vehicle Passings</h4>
+          <p>Positioned at the convergence of I-95, Routes 3, 17, and 120 — the most trafficked interchange in the northeastern United States.</p>
+        </div>
+      </div>
+      <div class="location-fact reveal reveal-delay-2">
+        <div class="location-fact-num">62M</div>
+        <div class="location-fact-info">
+          <h4>Annual Tri-State Tourists</h4>
+          <p>American Dream sits in the path of the largest tourist market on Earth. With 50% of visitors projected as tourists, the audience is truly global.</p>
+        </div>
+      </div>
+      <div class="location-fact reveal reveal-delay-3">
+        <div class="location-fact-num">FIFA</div>
+        <div class="location-fact-info">
+          <h4>World Cup 2026 Hub</h4>
+          <p>MetLife Stadium next door is a FIFA World Cup 2026 venue. American Dream is the premier pre-match and fan destination for the world's most-watched sporting event.</p>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn-ghost" onclick="openModal('leasing')" style="cursor:none;">Schedule a Property Tour →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CLOSER -->
+<section id="cta" style="min-height:auto;">
+  <div class="cta-title reveal">
+    The Destination<br>
+    <em>Is Open.</em>
+  </div>
+  <p class="cta-sub reveal reveal-delay-1">40 million visitors. $6 billion in investment. The most powerful retail and entertainment platform in the country. Your place is waiting.</p>
+  <div class="cta-buttons reveal reveal-delay-2">
+    <button class="btn-dark" onclick="openModal('leasing')" style="cursor:none;">Inquire About Leasing</button>
+    <button class="btn-dark" onclick="openModal('sponsorship')" style="cursor:none;">Explore Sponsorship</button>
+    <button class="btn-outline-dark" onclick="openModal('events')" style="cursor:none;">Book an Event</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AMERICAN <span>DREAM</span></div>
+    <div class="footer-text">East Rutherford, New Jersey · americandream.com</div>
+    <div class="footer-links">
+      <a href="#retail">Leasing</a>
+      <a href="#sponsorship">Partnerships</a>
+      <a href="#events">Events</a>
+      <a href="#" onclick="openModal('leasing');return false;">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .attraction-card, .retail-tier, .event-item, .capacity-item, .sponsor-tier').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '18px'; cursor.style.height = '18px';
+    cursorRing.style.width = '60px'; cursorRing.style.height = '60px';
+    cursorRing.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px'; cursor.style.height = '10px';
+    cursorRing.style.width = '40px'; cursorRing.style.height = '40px';
+    cursorRing.style.opacity = '0.5';
+  });
+});
+
+// ── PARTICLES ──
+const particleContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.setProperty('--drift', (Math.random() * 200 - 100).toString());
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+  particleContainer.appendChild(p);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ── REVEAL ON SCROLL ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, suffix = '') {
+  let current = 0; const duration = 1800;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString() + suffix;
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const numEls = e.target.querySelectorAll('.number-val');
+      numEls[0] && animateCounter(numEls[0], 3, 'M');
+      numEls[1] && animateCounter(numEls[1], 125, '');
+      numEls[2] && animateCounter(numEls[2], 100, 'M');
+      numEls[3] && animateCounter(numEls[3], 65, 'M');
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const numSection = document.getElementById('numbers');
+if (numSection) counterObserver.observe(numSection);
+
+// ── TIER TABS ──
+function setTier(btn, tier) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── MODALS ──
+const modals = {
+  leasing: {
+    title: 'Request Leasing Information',
+    sub: 'Our commercial leasing team will be in touch within 24 hours to discuss available spaces, square footage, and tailored lease terms.',
+    fields: [
+      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true },
+      { label: 'Contact Name', type: 'text', placeholder: 'Full name' },
+      { label: 'Email Address', type: 'email', placeholder: 'your@company.com' },
+      { label: 'Lease Category', type: 'select', options: ['Luxury Flagship', 'Retail Flagship', 'Mid-Tier Retail', 'Food & Beverage', 'Pop-Up (Short-Term)', 'Entertainment Concept'] },
+      { label: 'Target Square Footage', type: 'select', options: ['Under 1,000 sq ft', '1,000 – 3,000 sq ft', '3,000 – 10,000 sq ft', '10,000+ sq ft'] },
+      { label: 'Message', type: 'textarea', placeholder: 'Tell us about your brand and what you\'re looking for...', span: true },
+    ],
+    cta: 'Submit Leasing Inquiry'
+  },
+  sponsorship: {
+    title: 'Explore Brand Partnerships',
+    sub: 'We work with global brands on customized sponsorship structures. Let\'s find the right platform for you at American Dream.',
+    fields: [
+      { label: 'Brand / Company', type: 'text', placeholder: 'Your brand name', span: true },
+      { label: 'Contact Name', type: 'text', placeholder: 'Full name' },
+      { label: 'Email Address', type: 'email', placeholder: 'your@company.com' },
+      { label: 'Partnership Interest', type: 'select', options: ['Presenting Partner', 'Premier Partner', 'Brand Activation (Pop-Up)', 'Event Sponsorship', 'Digital / Media Placement'] },
+      { label: 'Estimated Budget Range', type: 'select', options: ['Under $50K', '$50K – $250K', '$250K – $1M', '$1M+', 'Let\'s Discuss'] },
+      { label: 'Message', type: 'textarea', placeholder: 'Describe your activation goals...', span: true },
+    ],
+    cta: 'Submit Partnership Inquiry'
+  },
+  events: {
+    title: 'Book an Event',
+    sub: 'American Dream\'s events team manages everything from intimate activations to 10,000-person spectaculars. Tell us about your event.',
+    fields: [
+      { label: 'Event Name / Type', type: 'text', placeholder: 'e.g. Product Launch, Concert, Corporate Summit', span: true },
+      { label: 'Company / Organizer', type: 'text', placeholder: 'Organization name' },
+      { label: 'Contact Email', type: 'email', placeholder: 'your@email.com' },
+      { label: 'Expected Attendance', type: 'select', options: ['Under 500', '500 – 2,000', '2,000 – 5,000', '5,000 – 10,000', '10,000+'] },
+      { label: 'Preferred Date Range', type: 'text', placeholder: 'e.g. Q3 2025, flexible' },
+      { label: 'Additional Details', type: 'textarea', placeholder: 'Venue preferences, technical requirements, questions...', span: true },
+    ],
+    cta: 'Submit Event Inquiry'
+  }
+};
+
+function openModal(type) {
+  const m = modals[type];
+  let html = `
+    <div class="modal-title">${m.title}</div>
+    <p class="modal-sub">${m.sub}</p>
+    <form onsubmit="handleSubmit(event)">
+  `;
+  let i = 0;
+  while (i < m.fields.length) {
+    const f = m.fields[i];
+    if (f.span) {
+      html += `<div class="form-group" style="margin-bottom:16px;">
+        <label>${f.label}</label>`;
+      if (f.type === 'textarea') {
+        html += `<textarea placeholder="${f.placeholder || ''}">${''}</textarea>`;
+      } else {
+        html += `<input type="${f.type}" placeholder="${f.placeholder || ''}"/>`;
+      }
+      html += `</div>`;
+      i++;
+    } else if (i + 1 < m.fields.length && !m.fields[i+1].span) {
+      const f2 = m.fields[i+1];
+      html += `<div class="form-row">
+        <div class="form-group"><label>${f.label}</label>`;
+      if (f.type === 'select') {
+        html += `<select>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+      } else {
+        html += `<input type="${f.type}" placeholder="${f.placeholder||''}"/>`;
+      }
+      html += `</div><div class="form-group"><label>${f2.label}</label>`;
+      if (f2.type === 'select') {
+        html += `<select>${f2.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+      } else {
+        html += `<input type="${f2.type}" placeholder="${f2.placeholder||''}"/>`;
+      }
+      html += `</div></div>`;
+      i += 2;
+    } else {
+      html += `<div class="form-group" style="margin-bottom:16px;"><label>${f.label}</label>`;
+      if (f.type === 'select') {
+        html += `<select>${f.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+      } else {
+        html += `<input type="${f.type}" placeholder="${f.placeholder||''}"/>`;
+      }
+      html += `</div>`;
+      i++;
+    }
+  }
+  html += `<button type="submit" class="form-submit">${m.cta}</button></form>`;
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('modalContent').innerHTML = `
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-size:48px;margin-bottom:24px;">✓</div>
+      <div class="modal-title" style="font-size:28px;">Thank You</div>
+      <p class="modal-sub">Our team will be in touch within 24 hours. We look forward to welcoming you to American Dream.</p>
+      <button class="btn-primary" onclick="closeModal()" style="cursor:none;margin-top:12px;">Close</button>
+    </div>
+  `;
+}
+
+// ── KEYBOARD CLOSE ──
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── SMOOTH SECTION HIGHLIGHT ON NAV ──
+const sections = ['why','attractions','retail','sponsorship','events','location'];
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 150) current = id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+  });
+});
+
+// ── SMOOTH SCROLL FOR NAV LINKS ──
+document.querySelectorAll('.nav-links a').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ── PRELOADER ──
+window.addEventListener('load', () => {
+  document.getElementById('preloader').classList.add('hidden');
+});
+</script>
+</body>
+</html>
