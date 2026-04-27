@@ -1,74 +1,49 @@
 # American Dream Sales Deck
 
-An interactive, browser-based sales presentation for American Dream, the world's largest shopping mall in East Rutherford, NJ.
+A static, browser-based sales page built for American Dream in East Rutherford, NJ. It is meant to give leasing, sponsorship, and event teams a strong first look at the property without any extra setup.
 
-## Overview
+## What this page does
 
-This project is a fully interactive sales tool designed to pitch American Dream to prospective tenants, sponsors, and event partners. It features cinematic video storytelling, non-linear navigation, and a premium UX inspired by luxury brands.
+This deck uses a single HTML file plus external CSS and JavaScript to create a polished sales experience. The goal is to keep the page simple to run while still feeling rich and interactive.
 
-## Features
+## What’s included
 
-- **Cinematic Intro**: High-impact video opening with NYC skyline aerial view.
-- **Interactive Sections**: Why American Dream, Retail, Attractions, Events, Sponsorship, Location.
-- **Video-First**: Autoplay videos for immersive storytelling.
-- **Non-Linear Navigation**: Smooth scrolling nav with section highlighting.
-- **Responsive Design**: Works on desktop, tablet, and mobile.
-- **Interactive Elements**: Hover effects, reveal animations, modal forms for inquiries.
-- **Performance Optimized**: Lazy loading, efficient animations.
+- hero section with a full-screen video background
+- fixed top navigation with smooth scrolling
+- section reveals and hover interactions
+- modal forms for leasing, sponsorship, and event inquiries
+- animated counters and simple motion effects
+- responsive layout for desktop and tablet screens
 
-## Tech Stack
+## Tech used
 
-- **HTML5**: Semantic structure.
-- **CSS3**: Custom properties, animations, responsive grid/flexbox.
-- **JavaScript (Vanilla)**: Interactivity, scroll effects, modals, counters.
+- HTML for structure
+- CSS for layout, typography, and animation
+- Vanilla JavaScript for interactions and page behavior
 
-## AI Integration
+## How to view it
 
-- Used web search tools to source free stock videos from Pexels for cinematic backgrounds.
-- No generative AI for assets due to project constraints, but code is structured for easy integration.
+Just open `american-dream-deck.html` in a modern browser. No build system is required.
 
-## Setup Instructions
+## Notes
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/yourusername/american-dream-deck.git
-   cd american-dream-deck
-   ```
+- The hero video is sourced from a free stock clip.
+- The page uses a basic custom cursor and scroll-triggered reveals to keep the experience engaging.
+- Modal forms are purely front-end placeholders; they can be hooked up to a backend or email handler later.
 
-2. Open `american-dream-deck.html` in a modern web browser.
+## What I focused on
 
-No build process required—it's a static HTML file.
+The page is meant to feel clean and premium, with a clear flow for guests who want leasing or sponsorship information. I kept the code easy to follow and avoided complex dependencies so it can be updated quickly.
 
-## Design Decisions
+## Next improvements
 
-- **Tone**: Modern, confident, high-energy, inspired by Digideck examples and luxury brands like Apple/Tesla.
-- **Navigation**: Fixed nav with smooth scroll for non-linear exploration.
-- **Videos**: External Pexels videos for scale/energy; muted autoplay for seamless experience.
-- **Interactivity**: Cursor effects, particle animations, reveal-on-scroll for engagement.
-- **CTAs**: Modal forms for leasing, sponsorship, events to drive action.
-
-## Deployment
-
-Deployed via GitHub Pages. Live URL: [Add your GitHub Pages URL here]
-
-## Evaluation Notes
-
-- **Visual/UX (30%)**: Premium feel with animations and video.
-- **Technical (25%)**: Clean code, performant, responsive.
-- **AI (15%)**: Used for video sourcing.
-- **Storytelling (15%)**: Compelling narrative with data and visuals.
-- **Expandability (10%)**: Modular sections for sub-modules.
-- **Detail (5%)**: Loading screen, keyboard shortcuts.
-
-## Future Improvements
-
-- Add sub-modules (e.g., detailed Events page).
-- Integrate more AI-generated visuals.
-- Add analytics for user engagement.
-- Optimize video loading for slower connections.
+- add a real form submission backend
+- improve mobile layout for smaller screens
+- optimize video loading for slower networks
+- add real company branding and photos
 
 ## Credits
 
-- Videos: Pexels (free stock footage).
-- Fonts: Google Fonts (Cormorant Garamond, Barlow).
-- Inspiration: Digideck, luxury brand websites.
+- free stock video from Pixabay
+- fonts from Google Fonts
+- page structure inspired by sales decks and luxury-brand websites
